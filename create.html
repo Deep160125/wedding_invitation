@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#771f32" />
+  <title>Create a guest invitation | Mihir &amp; Rushita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body{min-height:100vh;background:linear-gradient(145deg,#f8efe2,#ead8c2);display:grid;place-items:center;padding:25px}.creator{width:min(100%,560px);padding:48px;background:#fffaf3;border:1px solid #dbc8ac;box-shadow:0 20px 65px #49271817}.creator h1{font:48px/1.05 "Italiana",Georgia,serif;color:#77263a;font-weight:400;margin:22px 0 14px}.creator>p:not(.eyebrow){font:15px/1.7 "DM Sans",sans-serif;color:#75685e}.creator label{display:block;font:10px "DM Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#77263a;margin:27px 0 8px}.creator input{width:100%;font:16px "DM Sans",sans-serif;padding:14px;border:1px solid #cdbba7;background:white;color:#372b25}.creator button{margin-top:14px;background:#77263a;color:white;border:0;padding:15px 19px;font:10px "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.creator button:hover{background:#551b2b}.result{display:none;margin-top:25px;padding:18px;background:#f5ede0;overflow-wrap:anywhere}.result.visible{display:block}.result label{margin:0 0 10px}.result a{font:13px "DM Sans",sans-serif;color:#77263a;text-decoration:underline;line-height:1.6}.creator-back{display:inline-block;margin-top:25px;color:#77263a;font:10px "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}@media(max-width:600px){.creator{padding:35px 24px}.creator h1{font-size:40px}}
+  </style>
+</head>
+<body>
+  <main class="creator">
+    <p class="eyebrow"><span>✳</span> HOST INVITATION MAKER <span>✳</span></p>
+    <h1>Create a personal invitation link.</h1>
+    <p>Enter a guest’s name and create a link that greets them personally. Share the main invitation link for a general invitation.</p>
+    <form id="guest-form">
+      <label for="guest-name">Guest’s name</label>
+      <input id="guest-name" name="guest" maxlength="80" autocomplete="name" placeholder="e.g. Priya and Rohan" required />
+      <button type="submit">Create invitation link →</button>
+    </form>
+    <div class="result" id="result" aria-live="polite">
+      <label>Your guest link</label>
+      <a id="guest-link" href="#"></a>
+      <button id="copy-link" type="button">Copy link</button>
+      <p id="copy-status"></p>
+    </div>
+    <a class="creator-back" href="./">← Open the common invitation</a>
+  </main>
+  <script>
+    const form = document.querySelector("#guest-form");
+    const result = document.querySelector("#result");
+    const link = document.querySelector("#guest-link");
+    const copyStatus = document.querySelector("#copy-status");
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const name = document.querySelector("#guest-name").value.trim();
+      if (!name) return;
+      const url = new URL("./", location.href);
+      url.searchParams.set("to", name);
+      link.href = url.href;
+      link.textContent = url.href;
+      result.classList.add("visible");
+      copyStatus.textContent = "";
+    });
+    document.querySelector("#copy-link").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(link.href);
+        copyStatus.textContent = "Copied. You can paste it into your message.";
+      } catch {
+        copyStatus.textContent = "Select and copy the link above.";
+      }
+    });
+  </script>
+</body>
+</html>
+
